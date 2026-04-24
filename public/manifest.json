@@ -1,0 +1,33 @@
+{
+  "name": "Aplikacja Pogodowa i Zarządzania Zadaniami",
+  "short_name": "Pogoda & Zadania",
+  "description": "Aplikacja do sprawdzania pogody i zarządzania zadaniami - projekt zaliczeniowy poziom 5.0",
+  "start_url": "/pogoda",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3498db",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%233498db' width='192' height='192'/><text x='50%' y='50%' font-size='120' text-anchor='middle' dominant-baseline='middle' fill='white'>☀️</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%233498db' width='512' height='512'/><text x='50%' y='50%' font-size='350' text-anchor='middle' dominant-baseline='middle' fill='white'>☀️</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["weather", "productivity"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%23667eea' width='540' height='720'/><text x='50%' y='50%' font-size='100' text-anchor='middle' dominant-baseline='middle' fill='white'>📱</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ]
+}

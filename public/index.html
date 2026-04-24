@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplikacja pogodowa z zarządzaniem zadaniami">
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>">
+    <title>Pogoda & Zadania - Aplikacja</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Nagłówek aplikacji -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1>🌤️ Pogoda & Zadania</h1>
+            <p class="subtitle">Zarządzaj pogodą i swoimi zadaniami</p>
+            <!-- Przycisk wylogowania (widoczny tylko dla zalogowanych) -->
+            <button id="logoutBtn" class="btn-logout" style="display: none;" onclick="logout()">
+                Wyloguj się
+            </button>
+        </div>
+    </header>
+
+    <!-- Główny kontener aplikacji -->
+    <main class="app-container">
+        
+        <!-- TAB 1: LOGOWANIE I REJESTRACJA -->
+        <section id="loginTab" class="tab-content active">
+            <div class="form-container">
+                <h2>Zaloguj się lub Zarejestruj</h2>
+                
+                <form id="authForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="username">Nazwa użytkownika:</label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            placeholder="Wpisz swoją nazwę"
+                            required
+                        >
+                        <span class="error-message" id="usernameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            placeholder="przyklad@email.com"
+                            required
+                        >
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Hasło:</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="Min. 8 znaków, 1 wielka, 1 liczba, 1 znak specjalny"
+                            required
+                        >
+                        <span class="error-message" id="passwordError"></span>
+                        <div class="password-requirements">
+                            <p>Wymagania:</p>
+                            <ul>
+                                <li id="req-length">✗ Minimum 8 znaków</li>
+                                <li id="req-uppercase">✗ Przynajmniej 1 wielka litera</li>
+                                <li id="req-number">✗ Przynajmniej 1 liczba</li>
+                                <li id="req-special">✗ Przynajmniej 1 znak specjalny (!@#$%^&*)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Zaloguj / Zarejestruj</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- TAB 2: POGODA -->
+        <section id="weatherTab" class="tab-content">
+            <div class="weather-container">
+                <h2>Pogoda 🌡️</h2>
+                
+                <div class="weather-search">
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        placeholder="Wpisz nazwę miasta..."
+                        value="Warszawa"
+                    >
+                    <button id="searchWeatherBtn" class="btn btn-secondary">Szukaj</button>
+                </div>
+
+                <div id="weatherLoader" class="loader" style="display: none;"></div>
+
+                <div id="weatherInfo" class="weather-info" style="display: none;">
+                    <div class="weather-main">
+                        <h3 id="weatherCity"></h3>
+                        <div class="weather-temp">
+                            <span id="weatherTemp"></span>
+                            <img id="weatherIcon" src="" alt="Ikona pogody">
+                        </div>
+                        <p id="weatherCondition"></p>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="weather-detail">
+                            <span class="detail-label">💧 Wilgotność:</span>
+                            <span id="weatherHumidity"></span>
+                        </div>
+                        <div class="weather-detail">
+                            <span class="detail-label">💨 Wiatr:</span>
+                            <span id="weatherWind"></span>
+                        </div>
+                        <div class="weather-detail">
+                            <span class="detail-label">⬇️ Ciśnienie:</span>
+                            <span id="weatherPressure"></span>
+                        </div>
+                        <div class="weather-detail">
+                            <span class="detail-label">🏭 PM2.5:</span>
+                            <span id="weatherAQI"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="weatherError" class="error-box" style="display: none;"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ZADANIA -->
+        <section id="tasksTab" class="tab-content">
+            <div class="tasks-container">
+                <h2>Moje Zadania 📋</h2>
+
+                <div class="task-input-group">
+                    <input 
+                        type="text" 
+                        id="taskTitle" 
+                        placeholder="Wpisz tytuł zadania..."
+                        class="task-input"
+                    >
+                    <input 
+                        type="text" 
+                        id="taskDescription" 
+                        placeholder="Opis (opcjonalnie)..."
+                        class="task-input"
+                    >
+                    <button id="addTaskBtn" class="btn btn-success">+ Dodaj Zadanie</button>
+                </div>
+
+                <div id="tasksLoader" class="loader" style="display: none;"></div>
+
+                <ul id="tasksList" class="tasks-list">
+                    <!-- Zadania będą tutaj dodawane dynamicznie -->
+                </ul>
+
+                <div id="noTasks" class="empty-state">
+                    <p>📝 Brak zadań. Dodaj swoje pierwsze zadanie!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAWIGACJA MIĘDZY TABULATORAMI -->
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="loginTab">🔐 Logowanie</button>
+            <button class="tab-btn" data-tab="weatherTab">🌤️ Pogoda</button>
+            <button class="tab-btn" data-tab="tasksTab">📋 Zadania</button>
+        </nav>
+    </main>
+
+    <!-- Powiadomienia (Toast) -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Skrypty -->
+    <script src="validation.js"></script>
+    <script src="weather.js"></script>
+    <script src="tasks.js"></script>
+    <script src="app.js"></script>
+
+    <!-- Rejestracja Service Workera dla PWA -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(registration => {
+                    console.log('[PWA] Service Worker zaregistrowany');
+                    
+                    // Listener do auto-update
+                    registration.addEventListener('updatefound', () => {
+                        const newWorker = registration.installing;
+                        
+                        newWorker.addEventListener('statechange', () => {
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                console.log('[PWA] Nowa wersja dostępna - reload strony');
+                                window.location.reload();
+                            }
+                        });
+                    });
+                })
+                .catch(err => {
+                    console.log('Service Worker - błąd rejestracji:', err);
+                });
+        }
+    </script>
+</body>
+</html>
